@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoBo Sandwich - Staff Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            color: #FF6B6B;
+            font-size: 36px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .stat-new { color: #2196F3; }
+        .stat-preparing { color: #FF9800; }
+        .stat-ready { color: #4CAF50; }
+        .stat-delivered { color: #9C27B0; }
+        .stat-rejected { color: #f44336; }
+        
+        .orders-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .refresh-btn {
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .refresh-btn:hover {
+            background: #5568d3;
+        }
+        
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-tab {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-tab:hover {
+            background: #e0e0e0;
+        }
+        
+        .filter-tab.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .orders-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .order-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #ddd;
+            transition: all 0.3s;
+        }
+        
+        .order-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .order-card.new { border-left-color: #2196F3; background: #E3F2FD; }
+        .order-card.preparing { border-left-color: #FF9800; background: #FFF3E0; }
+        .order-card.ready { border-left-color: #4CAF50; background: #E8F5E9; }
+        .order-card.delivered { border-left-color: #9C27B0; background: #F3E5F5; }
+        .order-card.rejected { border-left-color: #f44336; background: #FFEBEE; }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+        }
+        
+        .order-number {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .order-time {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .badge-new { background: #2196F3; color: white; }
+        .badge-preparing { background: #FF9800; color: white; }
+        .badge-ready { background: #4CAF50; color: white; }
+        .badge-delivered { background: #9C27B0; color: white; }
+        .badge-rejected { background: #f44336; color: white; }
+        
+        .order-details {
+            margin-bottom: 15px;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            color: #555;
+            min-width: 120px;
+        }
+        
+        .detail-value {
+            color: #333;
+        }
+        
+        .toppings-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        .topping-tag {
+            background: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            border: 1px solid #ddd;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .btn-preparing {
+            background: #FF9800;
+            color: white;
+        }
+        
+        .btn-ready {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-delivered {
+            background: #9C27B0;
+            color: white;
+        }
+        
+        .btn-reject {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .rejection-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .rejection-modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .modal-content h2 {
+            color: #f44336;
+            margin-bottom: 20px;
+        }
+        
+        .modal-content label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .modal-content textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .modal-btn-cancel {
+            background: #ccc;
+            color: #333;
+        }
+        
+        .modal-btn-confirm {
+            background: #f44336;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>👨‍🍳 BoBo Sandwich - Staff Dashboard</h1>
+            <p>Kitchen Management System</p>
+        </div>
+        
+        <!-- Statistics Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-number stat-new" id="statNew">0</div>
+                <div class="stat-label">New Orders</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number stat-preparing" id="statPreparing">0</div>
+                <div class="stat-label">Preparing</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number stat-ready" id="statReady">0</div>
+                <div class="stat-label">Ready</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number stat-delivered" id="statDelivered">0</div>
+                <div class="stat-label">Delivered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number stat-rejected" id="statRejected">0</div>
+                <div class="stat-label">Rejected</div>
+            </div>
+        </div>
+        
+        <!-- Orders Section -->
+        <div class="orders-section">
+            <div class="section-title">
+                <span>📋 Orders</span>
+                <button class="refresh-btn" onclick="location.reload()">🔄 Refresh</button>
+            </div>
+            
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <div class="filter-tab active" data-status="all">All Orders</div>
+                <div class="filter-tab" data-status="New">🆕 New</div>
+                <div class="filter-tab" data-status="Preparing">🔪 Preparing</div>
+                <div class="filter-tab" data-status="Ready">✅ Ready</div>
+                <div class="filter-tab" data-status="Delivered">📦 Delivered</div>
+                <div class="filter-tab" data-status="Rejected">❌ Rejected</div>
+            </div>
+            
+            <!-- Orders List -->
+            <div class="orders-grid" id="ordersList">
+                <div class="loading">🔄 Loading orders...</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Rejection Modal -->
+    <div class="rejection-modal" id="rejectionModal">
+        <div class="modal-content">
+            <h2>❌ Reject Order</h2>
+            <label>Reason for rejection:</label>
+            <textarea id="rejectionReason" placeholder="e.g., Out of turkey, No wheat bread available..."></textarea>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-cancel" id="cancelRejectBtn">Cancel</button>
+                <button class="modal-btn modal-btn-confirm" id="confirmRejectBtn">Confirm Rejection</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK v11 (Modular) -->
+    <script type="module">
+        // Import Firebase tools
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+        import { getFirestore, collection, onSnapshot, updateDoc, doc, serverTimestamp, query, orderBy } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+
+        // Firebase Configuration
+        // TODO: Replace with YOUR Firebase config (SAME as customer.html)
+        const firebaseConfig = {
+             apiKey: "AIzaSyCzVGmXLNfU4_jVV9kooB_l2jSh4bKzZE0",
+  authDomain: "bobo-sandwich.firebaseapp.com",
+  projectId: "bobo-sandwich",
+  storageBucket: "bobo-sandwich.firebasestorage.app",
+  messagingSenderId: "899016336634",
+  appId: "1:899016336634:web:86db062e4882e0176fd543",
+  measurementId: "G-1C2XBKMZ5B"
+};
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let allOrders = [];
+        let currentFilter = 'all';
+        let currentRejectOrderId = null;
+
+        // Listen for real-time order updates
+        const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
+        
+        onSnapshot(q, (snapshot) => {
+            allOrders = [];
+            
+            snapshot.forEach((docSnap) => {
+                allOrders.push({
+                    id: docSnap.id,
+                    ...docSnap.data()
+                });
+            });
+            
+            updateStatistics();
+            displayOrders(currentFilter);
+        });
+
+        // Update statistics
+        function updateStatistics() {
+            const stats = {
+                New: 0,
+                Preparing: 0,
+                Ready: 0,
+                Delivered: 0,
+                Rejected: 0
+            };
+            
+            allOrders.forEach(order => {
+                if (stats[order.status] !== undefined) {
+                    stats[order.status]++;
+                }
+            });
+            
+            document.getElementById('statNew').textContent = stats.New;
+            document.getElementById('statPreparing').textContent = stats.Preparing;
+            document.getElementById('statReady').textContent = stats.Ready;
+            document.getElementById('statDelivered').textContent = stats.Delivered;
+            document.getElementById('statRejected').textContent = stats.Rejected;
+        }
+
+        // Display orders based on filter
+        function displayOrders(filter) {
+            const ordersList = document.getElementById('ordersList');
+            
+            let filteredOrders = allOrders;
+            if (filter !== 'all') {
+                filteredOrders = allOrders.filter(order => order.status === filter);
+            }
+            
+            if (filteredOrders.length === 0) {
+                ordersList.innerHTML = `
+                    <div class="empty-state">
+                        <h3>📭 No ${filter === 'all' ? '' : filter} orders</h3>
+                        <p>${filter === 'all' ? 'No orders yet. Waiting for customers...' : 'No orders with this status.'}</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            ordersList.innerHTML = '';
+            
+            filteredOrders.forEach(order => {
+                const orderCard = createOrderCard(order);
+                ordersList.appendChild(orderCard);
+            });
+        }
+
+        // Create order card HTML
+        function createOrderCard(order) {
+            const card = document.createElement('div');
+            card.className = `order-card ${order.status.toLowerCase()}`;
+            
+            const timeAgo = formatTimeAgo(order.createdAt);
+            
+            let actionButtons = '';
+            
+            if (order.status === 'New') {
+                actionButtons = `
+                    <button class="action-btn btn-preparing" onclick="updateOrderStatus('${order.id}', 'Preparing')">
+                        🔪 Start Preparing
+                    </button>
+                    <button class="action-btn btn-reject" onclick="openRejectModal('${order.id}')">
+                        ❌ Reject Order
+                    </button>
+                `;
+            } else if (order.status === 'Preparing') {
+                actionButtons = `
+                    <button class="action-btn btn-ready" onclick="updateOrderStatus('${order.id}', 'Ready')">
+                        ✅ Mark as Ready
+                    </button>
+                    <button class="action-btn btn-reject" onclick="openRejectModal('${order.id}')">
+                        ❌ Reject Order
+                    </button>
+                `;
+            } else if (order.status === 'Ready') {
+                actionButtons = `
+                    <button class="action-btn btn-delivered" onclick="updateOrderStatus('${order.id}', 'Delivered')">
+                        📦 Mark as Delivered
+                    </button>
+                `;
+            } else {
+                actionButtons = `
+                    <button class="action-btn btn-disabled" disabled>
+                        ${order.status === 'Delivered' ? '✅ Completed' : '❌ Rejected'}
+                    </button>
+                `;
+            }
+            
+            card.innerHTML = `
+                <div class="order-header">
+                    <div>
+                        <div class="order-number">${order.orderNumber}</div>
+                        <div class="order-time">${timeAgo}</div>
+                    </div>
+                    <span class="status-badge badge-${order.status.toLowerCase()}">${order.status}</span>
+                </div>
+                
+                <div class="order-details">
+                    <div class="detail-row">
+                        <span class="detail-label">👤 Customer:</span>
+                        <span class="detail-value">${order.customerName}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">📱 Phone:</span>
+                        <span class="detail-value">${order.phoneNumber}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">📍 Address:</span>
+                        <span class="detail-value">${order.address}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">🥪 Sandwich:</span>
+                        <span class="detail-value">${order.sandwichType}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">🍞 Bread:</span>
+                        <span class="detail-value">${order.breadType}</span>
+                    </div>
+                    ${order.toppings && order.toppings.length > 0 ? `
+                    <div class="detail-row">
+                        <span class="detail-label">🥗 Toppings:</span>
+                        <div class="toppings-list">
+                            ${order.toppings.map(t => `<span class="topping-tag">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                    ` : ''}
+                    ${order.specialInstructions && order.specialInstructions !== 'None' ? `
+                    <div class="detail-row">
+                        <span class="detail-label">📝 Notes:</span>
+                        <span class="detail-value">${order.specialInstructions}</span>
+                    </div>
+                    ` : ''}
+                    ${order.rejectionReason ? `
+                    <div class="detail-row">
+                        <span class="detail-label">⚠️ Rejection:</span>
+                        <span class="detail-value" style="color: #f44336;">${order.rejectionReason}</span>
+                    </div>
+                    ` : ''}
+                </div>
+                
+                <div class="action-buttons">
+                    ${actionButtons}
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Format time ago
+        function formatTimeAgo(timestamp) {
+            if (!timestamp) return 'Just now';
+            
+            const now = new Date();
+            const orderTime = timestamp.toDate();
+            const diffMs = now - orderTime;
+            const diffMins = Math.floor(diffMs / 60000);
+            
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins} min ago`;
+            
+            const diffHours = Math.floor(diffMins / 60);
+            if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+            
+            const diffDays = Math.floor(diffHours / 24);
+            return `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
+        }
+
+        // Update order status
+        window.updateOrderStatus = async function(orderId, newStatus) {
+            try {
+                await updateDoc(doc(db, 'orders', orderId), {
+                    status: newStatus,
+                    updatedAt: serverTimestamp()
+                });
+            } catch (error) {
+                console.error('Error updating order:', error);
+                alert('❌ Error updating order: ' + error.message);
+            }
+        };
+
+        // Open rejection modal
+        window.openRejectModal = function(orderId) {
+            currentRejectOrderId = orderId;
+            document.getElementById('rejectionReason').value = '';
+            document.getElementById('rejectionModal').classList.add('show');
+        };
+
+        // Cancel rejection
+        document.getElementById('cancelRejectBtn').addEventListener('click', () => {
+            document.getElementById('rejectionModal').classList.remove('show');
+            currentRejectOrderId = null;
+        });
+
+        // Confirm rejection
+        document.getElementById('confirmRejectBtn').addEventListener('click', async () => {
+            const reason = document.getElementById('rejectionReason').value.trim();
+            
+            if (!reason) {
+                alert('⚠️ Please provide a reason for rejection!');
+                return;
+            }
+            
+            try {
+                await updateDoc(doc(db, 'orders', currentRejectOrderId), {
+                    status: 'Rejected',
+                    rejectionReason: reason,
+                    updatedAt: serverTimestamp()
+                });
+                
+                document.getElementById('rejectionModal').classList.remove('show');
+                currentRejectOrderId = null;
+            } catch (error) {
+                console.error('Error rejecting order:', error);
+                alert('❌ Error rejecting order: ' + error.message);
+            }
+        });
+
+        // Filter tabs functionality
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                currentFilter = tab.getAttribute('data-status');
+                displayOrders(currentFilter);
+            });
+        });
+    </script>
+</body>
+</html>
