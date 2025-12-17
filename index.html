@@ -19,7 +19,7 @@
         }
         
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
         }
         
@@ -32,9 +32,13 @@
         }
         
         .header h1 {
-            color: #FF6B6B;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFB347 50%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             font-size: 36px;
             margin-bottom: 5px;
+            font-weight: 900;
         }
         
         .header p {
@@ -55,6 +59,12 @@
             border-radius: 12px;
             text-align: center;
             box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
         }
         
         .stat-number {
@@ -66,6 +76,7 @@
         .stat-label {
             color: #666;
             font-size: 14px;
+            font-weight: 600;
         }
         
         .stat-new { color: #2196F3; }
@@ -88,20 +99,24 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            font-weight: 800;
         }
         
         .refresh-btn {
-            padding: 8px 16px;
-            background: #667eea;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
             border-radius: 8px;
             cursor: pointer;
             font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s;
         }
         
         .refresh-btn:hover {
-            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
         }
         
         .filter-tabs {
@@ -117,7 +132,7 @@
             border: 2px solid transparent;
             border-radius: 8px;
             cursor: pointer;
-            font-weight: 500;
+            font-weight: 600;
             transition: all 0.3s;
         }
         
@@ -126,7 +141,7 @@
         }
         
         .filter-tab.active {
-            background: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border-color: #667eea;
         }
@@ -165,7 +180,7 @@
         }
         
         .order-number {
-            font-size: 20px;
+            font-size: 22px;
             font-weight: bold;
             color: #333;
         }
@@ -189,38 +204,110 @@
         .badge-delivered { background: #9C27B0; color: white; }
         .badge-rejected { background: #f44336; color: white; }
         
-        .order-details {
+        .order-customer {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
             margin-bottom: 15px;
         }
         
-        .detail-row {
+        .customer-row {
             display: flex;
             margin-bottom: 8px;
             font-size: 14px;
         }
         
-        .detail-label {
+        .customer-label {
             font-weight: bold;
             color: #555;
-            min-width: 120px;
+            min-width: 100px;
         }
         
-        .detail-value {
+        .customer-value {
             color: #333;
         }
         
-        .toppings-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
+        .order-items {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
         }
         
-        .topping-tag {
-            background: white;
+        .items-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .item-card {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid #4ECDC4;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .item-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .item-qty {
+            background: #4ECDC4;
+            color: white;
             padding: 4px 10px;
             border-radius: 12px;
-            font-size: 12px;
-            border: 1px solid #ddd;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        
+        .item-details {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            margin-top: 5px;
+        }
+        
+        .item-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: #FF6B6B;
+            margin-top: 8px;
+        }
+        
+        .order-total {
+            background: linear-gradient(135deg, #FFE0B2 0%, #FFCC80 100%);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .total-label {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .total-value {
+            font-size: 20px;
+            font-weight: 900;
+            color: #FF6B6B;
         }
         
         .action-buttons {
@@ -231,8 +318,8 @@
         
         .action-btn {
             flex: 1;
-            min-width: 120px;
-            padding: 10px 15px;
+            min-width: 140px;
+            padding: 12px 15px;
             border: none;
             border-radius: 8px;
             font-size: 14px;
@@ -247,22 +334,22 @@
         }
         
         .btn-preparing {
-            background: #FF9800;
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
             color: white;
         }
         
         .btn-ready {
-            background: #4CAF50;
+            background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
             color: white;
         }
         
         .btn-delivered {
-            background: #9C27B0;
+            background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
             color: white;
         }
         
         .btn-reject {
-            background: #f44336;
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
             color: white;
         }
         
@@ -297,7 +384,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.7);
             z-index: 1000;
             justify-content: center;
             align-items: center;
@@ -319,6 +406,7 @@
         .modal-content h2 {
             color: #f44336;
             margin-bottom: 20px;
+            font-size: 24px;
         }
         
         .modal-content label {
@@ -353,6 +441,7 @@
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
+            transition: all 0.3s;
         }
         
         .modal-btn-cancel {
@@ -363,6 +452,10 @@
         .modal-btn-confirm {
             background: #f44336;
             color: white;
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-2px);
         }
         
         @media (max-width: 768px) {
@@ -445,7 +538,7 @@
         <div class="modal-content">
             <h2>❌ Reject Order</h2>
             <label>Reason for rejection:</label>
-            <textarea id="rejectionReason" placeholder="e.g., Out of turkey, No wheat bread available..."></textarea>
+            <textarea id="rejectionReason" placeholder="e.g., Out of ingredients, Kitchen closed..."></textarea>
             <div class="modal-buttons">
                 <button class="modal-btn modal-btn-cancel" id="cancelRejectBtn">Cancel</button>
                 <button class="modal-btn modal-btn-confirm" id="confirmRejectBtn">Confirm Rejection</button>
@@ -453,14 +546,10 @@
         </div>
     </div>
 
-    <!-- Firebase SDK v11 (Modular) -->
     <script type="module">
-        // Import Firebase tools
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
         import { getFirestore, collection, onSnapshot, updateDoc, doc, serverTimestamp, query, orderBy } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
 
-        // Firebase Configuration
-        // TODO: Replace with YOUR Firebase config (SAME as customer.html)
         const firebaseConfig = {
              apiKey: "AIzaSyCzVGmXLNfU4_jVV9kooB_l2jSh4bKzZE0",
   authDomain: "bobo-sandwich.firebaseapp.com",
@@ -470,7 +559,7 @@
   appId: "1:899016336634:web:86db062e4882e0176fd543",
   measurementId: "G-1C2XBKMZ5B"
 };
-        // Initialize Firebase
+
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
@@ -478,7 +567,6 @@
         let currentFilter = 'all';
         let currentRejectOrderId = null;
 
-        // Listen for real-time order updates
         const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
         
         onSnapshot(q, (snapshot) => {
@@ -495,7 +583,6 @@
             displayOrders(currentFilter);
         });
 
-        // Update statistics
         function updateStatistics() {
             const stats = {
                 New: 0,
@@ -518,7 +605,6 @@
             document.getElementById('statRejected').textContent = stats.Rejected;
         }
 
-        // Display orders based on filter
         function displayOrders(filter) {
             const ordersList = document.getElementById('ordersList');
             
@@ -545,12 +631,46 @@
             });
         }
 
-        // Create order card HTML
         function createOrderCard(order) {
             const card = document.createElement('div');
             card.className = `order-card ${order.status.toLowerCase()}`;
             
             const timeAgo = formatTimeAgo(order.createdAt);
+            
+            let itemsHTML = '';
+            if (order.items && Array.isArray(order.items)) {
+                itemsHTML = '<div class="order-items"><div class="items-title">🛒 Order Items</div>';
+                
+                order.items.forEach(item => {
+                    const itemPrice = (item.basePrice + (item.sizeExtra || 0)) * item.quantity;
+                    
+                    let itemDetails = '';
+                    if (item.category === 'sandwiches') {
+                        itemDetails = `
+                            <div class="item-details">
+                                <strong>Size:</strong> ${item.size === 'footlong' ? 'Footlong' : '6 inch'}<br>
+                                <strong>Bread:</strong> ${item.bread}<br>
+                                <strong>Toast:</strong> ${item.toast === 'yes' ? '🔥 Toasted' : 'Not toasted'}
+                                ${item.toppings && item.toppings.length > 0 ? `<br><strong>🥗 Toppings:</strong> ${item.toppings.join(', ')}` : ''}
+                                ${item.sauces && item.sauces.length > 0 ? `<br><strong>🌶️ Sauces:</strong> ${item.sauces.join(', ')}` : ''}
+                            </div>
+                        `;
+                    }
+                    
+                    itemsHTML += `
+                        <div class="item-card">
+                            <div class="item-header">
+                                <div class="item-name">${item.name}</div>
+                                <div class="item-qty">×${item.quantity}</div>
+                            </div>
+                            ${itemDetails}
+                            <div class="item-price">€${itemPrice.toFixed(2)}</div>
+                        </div>
+                    `;
+                });
+                
+                itemsHTML += '</div>';
+            }
             
             let actionButtons = '';
             
@@ -595,47 +715,38 @@
                     <span class="status-badge badge-${order.status.toLowerCase()}">${order.status}</span>
                 </div>
                 
-                <div class="order-details">
-                    <div class="detail-row">
-                        <span class="detail-label">👤 Customer:</span>
-                        <span class="detail-value">${order.customerName}</span>
+                <div class="order-customer">
+                    <div class="customer-row">
+                        <span class="customer-label">👤 Customer:</span>
+                        <span class="customer-value">${order.customerName}</span>
                     </div>
-                    <div class="detail-row">
-                        <span class="detail-label">📱 Phone:</span>
-                        <span class="detail-value">${order.phoneNumber}</span>
+                    <div class="customer-row">
+                        <span class="customer-label">📱 Phone:</span>
+                        <span class="customer-value">${order.phoneNumber}</span>
                     </div>
-                    <div class="detail-row">
-                        <span class="detail-label">📍 Address:</span>
-                        <span class="detail-value">${order.address}</span>
+                    <div class="customer-row">
+                        <span class="customer-label">📍 Address:</span>
+                        <span class="customer-value">${order.address}</span>
                     </div>
-                    <div class="detail-row">
-                        <span class="detail-label">🥪 Sandwich:</span>
-                        <span class="detail-value">${order.sandwichType}</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">🍞 Bread:</span>
-                        <span class="detail-value">${order.breadType}</span>
-                    </div>
-                    ${order.toppings && order.toppings.length > 0 ? `
-                    <div class="detail-row">
-                        <span class="detail-label">🥗 Toppings:</span>
-                        <div class="toppings-list">
-                            ${order.toppings.map(t => `<span class="topping-tag">${t}</span>`).join('')}
-                        </div>
-                    </div>
-                    ` : ''}
                     ${order.specialInstructions && order.specialInstructions !== 'None' ? `
-                    <div class="detail-row">
-                        <span class="detail-label">📝 Notes:</span>
-                        <span class="detail-value">${order.specialInstructions}</span>
+                    <div class="customer-row">
+                        <span class="customer-label">📝 Notes:</span>
+                        <span class="customer-value">${order.specialInstructions}</span>
                     </div>
                     ` : ''}
                     ${order.rejectionReason ? `
-                    <div class="detail-row">
-                        <span class="detail-label">⚠️ Rejection:</span>
-                        <span class="detail-value" style="color: #f44336;">${order.rejectionReason}</span>
+                    <div class="customer-row">
+                        <span class="customer-label">⚠️ Rejection:</span>
+                        <span class="customer-value" style="color: #f44336;">${order.rejectionReason}</span>
                     </div>
                     ` : ''}
+                </div>
+                
+                ${itemsHTML}
+                
+                <div class="order-total">
+                    <span class="total-label">💰 Total:</span>
+                    <span class="total-value">${order.totalPrice}</span>
                 </div>
                 
                 <div class="action-buttons">
@@ -646,7 +757,6 @@
             return card;
         }
 
-        // Format time ago
         function formatTimeAgo(timestamp) {
             if (!timestamp) return 'Just now';
             
@@ -665,7 +775,6 @@
             return `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
         }
 
-        // Update order status
         window.updateOrderStatus = async function(orderId, newStatus) {
             try {
                 await updateDoc(doc(db, 'orders', orderId), {
@@ -678,20 +787,17 @@
             }
         };
 
-        // Open rejection modal
         window.openRejectModal = function(orderId) {
             currentRejectOrderId = orderId;
             document.getElementById('rejectionReason').value = '';
             document.getElementById('rejectionModal').classList.add('show');
         };
 
-        // Cancel rejection
         document.getElementById('cancelRejectBtn').addEventListener('click', () => {
             document.getElementById('rejectionModal').classList.remove('show');
             currentRejectOrderId = null;
         });
 
-        // Confirm rejection
         document.getElementById('confirmRejectBtn').addEventListener('click', async () => {
             const reason = document.getElementById('rejectionReason').value.trim();
             
@@ -715,7 +821,6 @@
             }
         });
 
-        // Filter tabs functionality
         document.querySelectorAll('.filter-tab').forEach(tab => {
             tab.addEventListener('click', () => {
                 document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
